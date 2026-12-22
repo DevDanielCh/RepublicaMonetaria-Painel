@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Criar moeda | República Monetária</title>
+<link rel="stylesheet" href="style.css">
+<script src="panel.js" defer></script>
+<main>
+  <header><p>República Monetária</p><h1>Crie a moeda do seu reino</h1><p>Defina os valores aqui, revise e execute o comando no Minecraft.</p></header>
+  <form id="draft">
+    <fieldset>
+      <legend>1. Identidade</legend>
+      <label>Nome do reino <input name="city" maxlength="32" required></label>
+      <label>Nome da moeda <input name="currency" maxlength="24" required></label>
+      <label>Símbolo da moeda <input name="symbol" maxlength="5" placeholder="₢" required></label>
+      <label>Posição do símbolo <select name="position"><option value="antes">Antes do valor (₢100)</option><option value="depois">Depois do valor (100₢)</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. Economia</legend>
+      <label for="rate">Câmbio</label><small id="rate-help">Preço-base de uma moeda no saldo do servidor.</small>
+      <input id="rate" name="rate" type="number" min="0.01" max="1000000" step="0.01" value="1.00" aria-describedby="rate-help" required>
+      <label for="tax">Imposto (%)</label><small id="tax-help">Adicional pago na compra. Vai para o caixa de taxas do reino.</small>
+      <input id="tax" name="tax" type="number" min="0" max="100" step="0.01" value="5" aria-describedby="tax-help" required>
+      <label id="zero-warning" hidden><input name="zero" type="checkbox"> Confirmo que a moeda não arrecadará imposto.</label>
+    </fieldset>
+    <section aria-labelledby="preview-title">
+      <h2 id="preview-title">Exemplo: 100 moedas</h2>
+      <dl id="preview" aria-live="polite">
+        <div><dt>Custo da compra</dt><dd id="buy">—</dd></div>
+        <div><dt>Valor da venda*</dt><dd id="sell">—</dd></div>
+        <div><dt>Taxas arrecadadas</dt><dd id="fee">—</dd></div>
+      </dl>
+      <small>* Se o câmbio não mudar e o banco tiver lastro disponível.</small>
+    </section>
+    <button type="submit">Gerar comando</button>
+    <p id="status" role="status"></p>
+  </form>
+  <section id="result" hidden aria-labelledby="command-title">
+    <h2 id="command-title">3. Crie no jogo</h2>
+    <p>Confira os valores acima. Cole e execute o comando no Minecraft para criar a moeda na sua conta.</p>
+    <label>Comando para o Minecraft <textarea id="command" rows="3" readonly></textarea></label>
+    <button id="copy" type="button">Copiar comando</button>
+    <p id="copy-status" role="status"></p>
+  </section>
+</main>
+</html>
