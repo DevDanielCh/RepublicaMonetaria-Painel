@@ -12,21 +12,21 @@
   <script src="panel.js" defer></script>
 </head>
 <body class="min-h-screen bg-base-200 text-base-content">
-  <main class="mx-auto max-w-4xl px-4 py-8 md:py-12">
+  <main class="mx-auto max-w-7xl px-4 py-8 md:py-12">
     <header class="mb-8 text-center">
       <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold tracking-wide text-primary uppercase">República Monetária</p>
       <h1 class="text-4xl font-bold tracking-tight md:text-5xl">Crie a moeda do seu reino</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base-content/70">Defina os valores aqui, revise a simulação e execute o comando no Minecraft.</p>
     </header>
 
-    <form id="draft" class="grid gap-6">
+    <form id="draft" class="grid gap-6 lg:grid-cols-3 lg:items-start">
       <section class="card bg-base-100 shadow-sm border border-base-300">
         <div class="card-body gap-5">
           <div class="flex items-center gap-3">
             <div class="badge badge-primary badge-lg">1</div>
             <legend class="card-title text-xl">Identidade</legend>
           </div>
-          <div class="grid gap-4 md:grid-cols-2">
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
             <label class="form-control w-full">
               <div class="label"><span class="label-text font-medium">Nome do reino</span></div>
               <input class="input input-bordered w-full" name="city" maxlength="32" required placeholder="Ex.: São Paulo">
@@ -56,7 +56,7 @@
             <div class="badge badge-primary badge-lg">2</div>
             <h2 class="card-title text-xl">Economia</h2>
           </div>
-          <div class="grid gap-4 md:grid-cols-2">
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
             <div class="form-control w-full">
               <label class="label" for="rate"><span class="label-text font-medium">Câmbio</span></label>
               <input id="rate" class="input input-bordered w-full" name="rate" type="number" min="0.01" max="1000000" step="0.01" value="1.00" aria-describedby="rate-help" required>
@@ -77,11 +77,11 @@
 
       <section class="card bg-base-100 shadow-sm border border-base-300" aria-labelledby="preview-title">
         <div class="card-body gap-5">
-          <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-3">
+            <div class="badge badge-primary badge-lg">3</div>
             <h2 id="preview-title" class="card-title text-xl">Exemplo: 100 moedas</h2>
-            <span class="badge badge-ghost">Simulação</span>
           </div>
-          <dl id="preview" class="grid gap-4 sm:grid-cols-3" aria-live="polite">
+          <dl id="preview" class="grid gap-3 sm:grid-cols-3 lg:grid-cols-1" aria-live="polite">
             <div class="rounded-box border border-base-300 bg-base-200/60 p-4">
               <dt class="text-sm text-base-content/70">Custo da compra</dt>
               <dd id="buy" class="mt-2 text-2xl font-bold tabular-nums">—</dd>
@@ -99,7 +99,7 @@
         </div>
       </section>
 
-      <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+      <div class="lg:col-span-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-center">
         <button type="submit" class="btn btn-primary btn-lg">Gerar comando</button>
         <p id="status" class="text-sm text-error" role="status"></p>
       </div>
@@ -108,7 +108,7 @@
     <section id="result" class="card mt-6 bg-base-100 shadow-sm border border-primary/20" hidden aria-labelledby="command-title">
       <div class="card-body gap-4">
         <div class="flex items-center gap-3">
-          <div class="badge badge-primary badge-lg">3</div>
+          <div class="badge badge-primary badge-lg">4</div>
           <h2 id="command-title" class="card-title text-xl">Crie no jogo</h2>
         </div>
         <p class="text-base-content/70">Confira os valores acima. Cole e execute o comando no Minecraft para criar a moeda na sua conta.</p>
